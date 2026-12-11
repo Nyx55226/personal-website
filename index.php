@@ -111,8 +111,8 @@
 
             <article class="progetto con-link">
                 <div class="progetto-testata">
-                    <!-- IMMAGINE: copertina del progetto -> assets/avatar.png (quadrata, il CSS arrotonda gli angoli) -->
-                    <img class="progetto-immagine" src="assets/avatar.png" alt="Kingdom of Bones">
+                    <!-- IMMAGINE: copertina del progetto -> assets/copertina-kingdom-of-bones.png (quadrata, il CSS arrotonda gli angoli) -->
+                    <img class="progetto-immagine" src="assets/copertina-kingdom-of-bones.png" alt="Kingdom of Bones">
 
                     <div>
                         <h3 class="progetto-nome">Kingdom of Bones</h3>

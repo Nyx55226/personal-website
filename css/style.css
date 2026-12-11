@@ -403,11 +403,10 @@ a {
     object-fit: cover;
 }
 
-/* Tasto home a destra, un po' più grande degli altri bottoni */
+/* Tasto home a destra */
 .barra-progetti .bottone-icona {
     width: 50px;
     height: 50px;
-    border-radius: 12px;
 }
 
 .barra-progetti .bottone-icona img {
@@ -676,14 +675,10 @@ a {
     }
 
     /* IMMAGINE: sfondo desktop -> assets/sfondo-desktop.jpg
-       Finché il file non c'è si vede una sfumatura blu simile a quella del video. */
+       Il colore si vede solo per un istante, mentre l'immagine si carica. */
     body::before {
         background-color: #0A1222;
-        background-image:
-            url("../assets/sfondo-desktop.jpg"),
-            radial-gradient(ellipse 45% 55% at 82% 8%, rgba(38, 78, 150, 0.55), transparent 70%),
-            radial-gradient(ellipse 40% 60% at 12% 20%, rgba(28, 40, 96, 0.45), transparent 70%),
-            radial-gradient(ellipse 60% 40% at 60% 100%, rgba(20, 52, 100, 0.35), transparent 70%);
+        background-image: url("../assets/sfondo-desktop.jpg");
     }
 
     body {
@@ -756,19 +751,14 @@ a {
     }
 
     .profilo .nome {
-        font-family: var(--font-titoli);
-        font-weight: 700;
         font-size: 3.3rem;
         line-height: 1.1;
         margin-top: 0.3rem;
     }
 
     .profilo .in-arte {
-        font-family: var(--font-titoli);
-        font-weight: 500;
         font-size: 2.4rem;
         line-height: 1.2;
-        color: var(--testo-sottotitolo);
         margin-top: 0.4rem;
     }
 
@@ -813,10 +803,6 @@ a {
     .bottone-principale:hover { filter: brightness(1.08); }
     .bottone-icona:hover { border-color: var(--azzurro); }
 
-    .progetto {
-        transition: border-color 0.2s, transform 0.2s;
-    }
-
     .progetto.con-link:hover {
         border-color: rgba(117, 170, 255, 0.6);
         transform: translateY(-2px);
@@ -829,9 +815,17 @@ a {
        e "Stack Tecnologico" uno accanto all'altro. */
     .resto {
         display: grid;
-        grid-template-columns: minmax(0, 45.6rem) minmax(0, 26.5rem);
+        /* La seconda colonna (Stack) è larga quanto il suo box:
+           js/main.js lo allarga se le tecnologie non ci stanno. */
+        grid-template-columns: minmax(0, 45.6rem) auto;
         column-gap: 3.5rem;
         align-items: start;
+    }
+
+    /* Nella home la parte destra può arrivare fino al bordo dello schermo,
+       così il box Stack ha spazio per allargarsi. */
+    .pagina[data-pagina="home"] {
+        max-width: none;
     }
 
     .ruolo,
@@ -877,31 +871,69 @@ a {
         border-top: none;
     }
 
-    .stack {
-        margin-top: 3.4rem;
-    }
-
     .sezione-titolo {
         font-size: 1.6rem;
         margin-bottom: 1rem;
     }
 
-    .stack-box {
-        gap: 0.9rem 0.8rem;
-        padding: 1.25rem;
-        border-radius: 0.9rem;
+    /* ---------- Box "Stack Tecnologico" ----------
+       - È allineato al "Progetto Corrente" e, come MINIMO, è alto quanto
+         la sua card e largo 26.5rem.
+       - Non è fisso: se aggiungi tecnologie e non ci stanno più,
+         js/main.js prima lo allarga verso destra (finché c'è spazio),
+         poi, se serve ancora, cresce in altezza da solo.
+       Per cambiare la larghezza minima cambia --stack-min qui sotto. */
+    .stack {
+        --stack-min: 26.5rem;
+        margin-top: 3.4rem;
+        align-self: stretch;  /* alta quanto la riga: almeno quanto la card */
+        display: flex;
+        flex-direction: column;
     }
 
-    .stack-voce {
-        padding: 0.35rem 0.85rem;
-        border-radius: 0.45rem;
-        font-size: 0.95rem;
+    .stack-box {
+        flex: 1;              /* riempie lo spazio sotto il titolo */
+        width: var(--stack-larghezza, var(--stack-min));
+        max-width: 100%;
+        padding: 1.25rem;
+        border-radius: 0.9rem;
+        /* Griglia: tutte le tecnologie hanno la stessa grandezza e stanno
+           in colonne ordinate. Le colonne sono larghe almeno 8.5rem: ne
+           entrano quante ce ne stanno nella larghezza del box. */
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+        grid-auto-rows: minmax(2.6rem, 1fr); /* le righe si dividono l'altezza del box */
+        align-content: stretch;
+        gap: 0.8rem 0.7rem;
     }
+
+    /* Una tecnologia: riempie la sua casella, testo sempre al centro
+       e sempre su una riga. La grandezza del testo la calcola js/main.js:
+       la più grande (fino a 1.35rem) con cui tutti i nomi stanno nelle caselle. */
+    .stack-voce {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.4rem 0.5rem;
+        border-radius: 0.55rem;
+        font-size: var(--stack-testo, 1rem);
+        line-height: 1.15;
+        white-space: nowrap;
+    }
+
+    /* Usata da js/main.js solo per un istante, per misurare il box */
+    .stack-box.in-misura {
+        flex: none;
+        height: auto;
+        min-height: 0 !important;
+    }
+
 
     /* Box dei progetti (misure comuni) */
     .progetto {
         padding: 1.25rem;
         border-radius: 0.9rem;
+        transition: border-color 0.2s, transform 0.2s;
     }
 
     .progetto-nome {
@@ -1063,7 +1095,8 @@ a {
     }
 
     /* ---------- Intro della home su desktop ----------
-       Come nel video: nome a sinistra e avatar grande a destra.
+       Come su telefono e tablet: tutto al centro dello schermo,
+       uno sotto l'altro (saluto, avatar, nome, "in arte", Nyx).
        Poi js/main.js li fa scivolare nella colonna di sinistra. */
 
     .intro .profilo {
@@ -1074,55 +1107,27 @@ a {
         padding: 0;
     }
 
-    .intro .profilo::after,
-    .intro .profilo-titolo,
-    .intro .profilo-github {
+    .intro .profilo::after {
         opacity: 0;
     }
 
-    .intro .profilo .saluto,
-    .intro .profilo .nome,
-    .intro .profilo .in-arte,
-    .intro .profilo .nyx,
-    .intro .profilo .avatar {
-        position: absolute;
-        margin: 0;
-        white-space: nowrap;
+    /* Titolo e GitHub non occupano spazio, così il resto è centrato giusto */
+    .intro .profilo-titolo,
+    .intro .profilo-github {
+        display: none;
     }
 
-    /* "translate" sposta il testo per centrarlo sul punto indicato da "left" */
-    .intro .profilo .saluto {
-        left: 34.3%;
-        top: calc(50% - 18.6rem);
-        translate: -50% 0;
-        font-size: 2.75rem;
+    .intro .profilo-corpo {
+        padding: 0;
+        gap: 0.9rem;
     }
 
-    .intro .profilo .nome {
-        left: 34.2%;
-        top: calc(50% - 14.2rem);
-        translate: -50% 0;
-        font-size: 4.4rem;
-    }
-
-    .intro .profilo .in-arte {
-        left: 46.9%;
-        top: calc(50% - 5.4rem);
-        font-size: 2.5rem;
-    }
-
-    .intro .profilo .nyx {
-        left: 46.9%;
-        top: calc(50% + 0.6rem);
-        font-size: 4.6rem;
-    }
-
-    .intro .profilo .avatar {
-        left: calc(82.3% - 15.5rem);
-        top: calc(50% - 19.5rem);
-        width: 31rem;
-        height: 31rem;
-    }
+    /* Ordine dei pezzi e grandezze dell'APERTURA */
+    .intro .profilo .saluto  { order: 1; font-size: 2.75rem; }
+    .intro .profilo .avatar  { order: 2; width: 22rem; height: 22rem; margin: 0.4rem 0; }
+    .intro .profilo .nome    { order: 3; font-size: 4.2rem; margin: 0; }
+    .intro .profilo .in-arte { order: 4; font-size: 2.5rem; margin: 0.4rem 0 0; }
+    .intro .profilo .nyx     { order: 5; font-size: 4.4rem; margin: 0; }
 }
 
 /* Desktop stretti (portatili piccoli, tablet in orizzontale): "Stack Tecnologico"
@@ -1134,5 +1139,10 @@ a {
 
     .stack {
         margin-top: 2.4rem;
+    }
+
+    /* Qui il box è largo come la card: colonne più larghe, così il testo resta grande */
+    .stack-box {
+        grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
     }
 }

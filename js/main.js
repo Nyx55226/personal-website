@@ -47,24 +47,36 @@ document.addEventListener("click", function (evento) {
     }, 300); // stessa durata dell'animazione "esci" nel CSS
 });
 
+// Pagine già scaricate: le tengo in memoria, così passare di nuovo
+// da una all'altra non le riscarica dal server.
+const pagineScaricate = new Map();
+
+async function scaricaPagina(indirizzo) {
+    if (!pagineScaricate.has(indirizzo)) {
+        const risposta = await fetch(indirizzo);
+        if (!risposta.ok) throw new Error("pagina non trovata");
+        pagineScaricate.set(indirizzo, await risposta.text());
+    }
+    return pagineScaricate.get(indirizzo);
+}
+
 // Solo desktop: scarico l'altra pagina e ne prendo solo il contenuto di destra
 async function cambiaParteDestra(indirizzo, aggiungiAllaCronologia) {
     const vecchia = paginaAttuale();
     vecchia.classList.add("in-uscita");
 
     try {
-        const [risposta] = await Promise.all([
-            fetch(indirizzo),
+        const [html] = await Promise.all([
+            scaricaPagina(indirizzo),
             aspetta(300), // lascio finire l'animazione di uscita
         ]);
-        if (!risposta.ok) throw new Error("pagina non trovata");
 
-        const html = await risposta.text();
         const documento = new DOMParser().parseFromString(html, "text/html");
         const nuova = documento.querySelector(".pagina");
 
         vecchia.replaceWith(nuova); // la nuova parte entra con l'animazione "entra"
         document.title = documento.title;
+        adattaStack(); // se è arrivata la home, sistemo il box Stack Tecnologico
 
         if (aggiungiAllaCronologia) {
             history.pushState(null, "", indirizzo);
@@ -196,7 +208,7 @@ async function avviaIntro() {
     // Su desktop compaiono anche il bottone GitHub e la linea verticale
     if (suDesktop) {
         document.querySelector(".profilo-github").animate(
-            [{ opacity: 0 }, { opacity: 1 }],
+            [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
             { duration: 500, delay: 700, easing: "ease", fill: "backwards" }
         );
     }
@@ -205,7 +217,124 @@ async function avviaIntro() {
 function chiudiIntro() {
     paginaAttuale().style.animation = "none"; // evita che riparta la dissolvenza della pagina
     radice.classList.remove("intro");
+    adattaStack(); // ora il box Stack è visibile e si può misurare
 }
+
+
+// ---------- 4. Box "Stack Tecnologico" (solo desktop) ----------
+// Il box ha una grandezza MINIMA (larghezza --stack-min nel CSS e
+// altezza della card "Progetto Corrente"). Se aggiungi tecnologie
+// e non ci stanno più:
+//   1) prima si allarga verso destra, finché c'è spazio;
+//   2) poi, se ancora non bastasse, cresce in altezza (lo fa il CSS da solo).
+
+function adattaStack() {
+    const box = document.querySelector(".stack-box");
+    if (!box) return; // non sono nella home
+
+    // Sul telefono e sul tablet in verticale il box resta com'era
+    if (!desktop.matches) {
+        box.style.removeProperty("--stack-larghezza");
+        box.style.removeProperty("--stack-testo");
+        box.style.minHeight = "";
+        return;
+    }
+
+    const resto = box.closest(".resto");
+    if (!resto || resto.offsetWidth === 0) return; // nascosto (es. durante l'intro)
+
+    const rem = parseFloat(getComputedStyle(radice).fontSize);
+    const larghezzaMinima = parseFloat(getComputedStyle(box.closest(".stack")).getPropertyValue("--stack-min")) * rem;
+
+    // Card e Stack sono uno accanto all'altro? (sugli schermi stretti lo Stack va sotto)
+    const affiancati = getComputedStyle(resto).gridTemplateColumns.split(" ").length > 1;
+    const card = resto.querySelector(".sezione .progetto");
+
+    // Spazio massimo: tutta la larghezza, meno la card e lo spazio tra le due colonne
+    const larghezzaMassima = Math.max(
+        larghezzaMinima,
+        affiancati ? resto.clientWidth - 45.6 * rem - parseFloat(getComputedStyle(resto).columnGap) : resto.clientWidth
+    );
+
+    // Altezza da non superare: quella della card (se sono affiancati)
+    const altezzaMassima = affiancati && card ? card.offsetHeight : 0;
+
+    // Misuro quanto sarebbe alto il box con una certa larghezza
+    box.classList.add("in-misura");
+    function altezzaCon(larghezza) {
+        box.style.setProperty("--stack-larghezza", larghezza + "px");
+        return box.offsetHeight;
+    }
+
+    let larghezza;
+    if (!affiancati) {
+        // Schermo stretto: lo Stack è sotto la card ed è largo come lei
+        larghezza = card ? Math.max(larghezzaMinima, card.offsetWidth) : larghezzaMinima;
+    } else if (altezzaCon(larghezzaMinima) <= altezzaMassima) {
+        // Ci sta già con la larghezza minima
+        larghezza = larghezzaMinima;
+    } else if (altezzaCon(larghezzaMassima) > altezzaMassima) {
+        // Non ci sta nemmeno allargandolo al massimo: largo al massimo, poi cresce in altezza
+        larghezza = larghezzaMassima;
+    } else {
+        // Cerco la larghezza più piccola con cui ci sta (ricerca "a metà")
+        let piccola = larghezzaMinima;
+        let grande = larghezzaMassima;
+        while (grande - piccola > 2) {
+            const meta = (piccola + grande) / 2;
+            if (altezzaCon(meta) <= altezzaMassima) grande = meta;
+            else piccola = meta;
+        }
+        larghezza = grande;
+    }
+
+    box.style.setProperty("--stack-larghezza", Math.ceil(larghezza) + "px");
+    box.classList.remove("in-misura");
+
+    // Altezza minima: quella della card (se le tecnologie sono di più, cresce da solo)
+    box.style.minHeight = card ? card.offsetHeight + "px" : "";
+
+    // Grandezza del testo: la più grande (tra 0.8rem e 1.35rem) con cui
+    // tutti i nomi stanno su una riga dentro la loro casella.
+    // Ricerca "a metà": bastano pochi tentativi invece di provarle tutte.
+    const voci = Array.from(box.children);
+    function testoCiSta(dimensione) {
+        box.style.setProperty("--stack-testo", dimensione + "px");
+        return voci.every(function (voce) {
+            return voce.scrollWidth <= voce.clientWidth;
+        });
+    }
+
+    let testo;
+    if (testoCiSta(1.35 * rem)) {
+        testo = 1.35 * rem;
+    } else {
+        let piccolo = 0.8 * rem;
+        let grande = 1.35 * rem;
+        while (grande - piccolo > 0.5) {
+            const meta = (piccolo + grande) / 2;
+            if (testoCiSta(meta)) piccolo = meta;
+            else grande = meta;
+        }
+        testo = piccolo;
+    }
+    box.style.setProperty("--stack-testo", testo + "px");
+}
+
+// Al primo caricamento (quando i font sono pronti) e quando cambia la finestra.
+// Mentre ridimensioni, il browser lancia "resize" decine di volte al secondo:
+// ricalcolo al massimo una volta per fotogramma.
+document.fonts.ready.then(adattaStack);
+
+let ricalcoloInAttesa = false;
+window.addEventListener("resize", function () {
+    if (ricalcoloInAttesa) return;
+    ricalcoloInAttesa = true;
+    requestAnimationFrame(function () {
+        ricalcoloInAttesa = false;
+        adattaStack();
+    });
+});
 
 // Piccolo aiuto: aspetta un certo numero di millisecondi
 function aspetta(millisecondi) {

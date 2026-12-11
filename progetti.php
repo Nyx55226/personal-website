@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/logo.svg">
     <title>I miei progetti · Nyx</title>
 
     <!-- Font da Google: Space Grotesk (medium e bold) e Inter (regular) -->
@@ -16,7 +17,7 @@
 
 <!-- ===== SOLO DESKTOP: colonna di sinistra =====
      Resta sempre ferma: quando passi tra Home e Progetti cambia solo
-     la parte di destra. È uguale in index.html e progetti.php:
+     la parte di destra. È uguale in index.php e progetti.php:
      se modifichi qualcosa qui, fallo anche nell'altro file. -->
 <aside class="profilo">
     <!-- Si vede solo nella pagina Progetti -->
@@ -82,8 +83,8 @@
 
         <article class="progetto con-link">
             <div class="progetto-testata">
-                <!-- IMMAGINE: copertina -> assets/avatar.png (quadrata, il CSS arrotonda gli angoli) -->
-                <img class="progetto-immagine" src="assets/avatar.png" alt="Kingdom of Bones">
+                <!-- IMMAGINE: copertina -> assets/copertina-kingdom-of-bones.png (quadrata, il CSS arrotonda gli angoli) -->
+                <img class="progetto-immagine" src="assets/copertina-kingdom-of-bones.png" alt="Kingdom of Bones">
 
                 <div>
                     <h3 class="progetto-nome">Kingdom of Bones</h3>
@@ -120,8 +121,8 @@
             <!-- ---------- Progetto 1 ---------- -->
             <article class="progetto con-link">
                 <div class="progetto-testata">
-                    <!-- IMMAGINE: copertina -> assets/avatar.png -->
-                    <img class="progetto-immagine" src="assets/avatar.png" alt="Kingdom of Bones">
+                    <!-- IMMAGINE: copertina -> assets/copertina-kingdom-of-bones.png -->
+                    <img class="progetto-immagine" src="assets/copertina-kingdom-of-bones.png" alt="Kingdom of Bones">
 
                     <div>
                         <h3 class="progetto-nome">Kingdom of Bones</h3>
@@ -145,8 +146,8 @@
             <!-- ---------- Progetto 2 ---------- -->
             <article class="progetto con-link">
                 <div class="progetto-testata">
-                    <!-- IMMAGINE: copertina -> assets/avatar.png -->
-                    <img class="progetto-immagine" src="assets/avatar.png" alt="Kingdom of Bones">
+                    <!-- IMMAGINE: copertina -> assets/copertina-kingdom-of-bones.png -->
+                    <img class="progetto-immagine" src="assets/copertina-kingdom-of-bones.png" alt="Kingdom of Bones">
 
                     <div>
                         <h3 class="progetto-nome">Kingdom of Bones</h3>
@@ -170,8 +171,8 @@
             <!-- ---------- Progetto 3 ---------- -->
             <article class="progetto con-link">
                 <div class="progetto-testata">
-                    <!-- IMMAGINE: copertina -> assets/avatar.png -->
-                    <img class="progetto-immagine" src="assets/avatar.png" alt="Kingdom of Bones">
+                    <!-- IMMAGINE: copertina -> assets/copertina-kingdom-of-bones.png -->
+                    <img class="progetto-immagine" src="assets/copertina-kingdom-of-bones.png" alt="Kingdom of Bones">
 
                     <div>
                         <h3 class="progetto-nome">Kingdom of Bones</h3>
@@ -195,8 +196,8 @@
             <!-- ---------- Progetto 4 ---------- -->
             <article class="progetto con-link">
                 <div class="progetto-testata">
-                    <!-- IMMAGINE: copertina -> assets/avatar.png -->
-                    <img class="progetto-immagine" src="assets/avatar.png" alt="Kingdom of Bones">
+                    <!-- IMMAGINE: copertina -> assets/copertina-kingdom-of-bones.png -->
+                    <img class="progetto-immagine" src="assets/copertina-kingdom-of-bones.png" alt="Kingdom of Bones">
 
                     <div>
                         <h3 class="progetto-nome">Kingdom of Bones</h3>
