@@ -1,0 +1,1138 @@
+/* =========================================================
+   STILE CONDIVISO DA TUTTE LE PAGINE
+   (index.php e progetti.php usano entrambe questo file)
+   ========================================================= */
+
+
+/* ---------- 1. Colori e font: cambiali da qui ---------- */
+
+:root {
+    /* Colori del testo */
+    --testo-principale: #F1F5FC;
+    --testo-sottotitolo: #A7B4CC;
+
+    /* Bottone azzurro ("Vedi progetti") e scritte blu */
+    --azzurro: #75AAFF;
+
+    /* Box dei progetti: sfumatura da sinistra a destra */
+    --box-inizio: #203858;
+    --box-fine: #172940;
+    --box-bordo: rgba(73, 103, 141, 0.5); /* #49678D al 50% */
+
+    /* Bottoni scuri (GitHub, home, link) */
+    --bottone-scuro: #101C31;
+    --bottone-scuro-bordo: #354965;
+
+    /* Linee di separazione */
+    --linea: rgba(167, 180, 204, 0.45);
+
+    /* Font */
+    --font-titoli: "Space Grotesk", sans-serif;
+    --font-testo: "Inter", sans-serif;
+}
+
+
+/* ---------- 2. Base della pagina ---------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh; /* altezza reale dello schermo del telefono, barre del browser escluse */
+    color: var(--testo-principale);
+    font-family: var(--font-testo);
+    font-weight: 400;
+    line-height: 1.6;
+    background-color: #0B1626; /* si vede solo finché l'immagine di sfondo non c'è */
+    -webkit-tap-highlight-color: transparent; /* niente riquadro grigio quando tocchi un link */
+}
+
+/* IMMAGINI DI SFONDO: ce ne sono due, una per il telefono e una per il desktop.
+   - telefono -> assets/sfondo-mobile.jpg
+   - desktop  -> assets/sfondo-desktop.jpg (vedi la sezione DESKTOP in fondo)
+   Lo sfondo è uno strato fermo dietro la pagina: così resta fisso
+   mentre scorri anche su iPhone (dove "background-attachment: fixed" non funziona). */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("../assets/sfondo-mobile.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Il contenuto della pagina, largo quanto lo schermo del telefono */
+.pagina {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 48px 28px 64px;
+}
+
+/* Sui telefoni più stretti (es. iPhone SE) un po' meno margine ai lati */
+@media (max-width: 360px) {
+    .pagina {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+
+/* La colonna di sinistra con avatar e nome esiste solo su desktop
+   (vedi la sezione DESKTOP in fondo). Sul telefono è nascosta. */
+.profilo {
+    display: none;
+}
+
+/* Linea orizzontale di separazione */
+.linea {
+    border: none;
+    height: 1px;
+    background: var(--linea);
+}
+
+
+/* ---------- 3. HOME: intestazione con nome e avatar ----------
+   Le grandezze del testo qui sotto sono quelle FINALI (dopo l'animazione).
+   Quelle dell'APERTURA sono più in basso, nella sezione "Intro della home". */
+
+.intestazione {
+    display: grid;
+    grid-template-columns: auto auto;  /* testo a sinistra, avatar a destra */
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 10px;                  /* spazio tra il testo e l'avatar */
+}
+
+.intestazione-testo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.saluto {
+    font-family: var(--font-titoli);
+    font-weight: 500;
+    font-size: 20px;            /* finale (apertura: 34px) */
+    color: var(--testo-sottotitolo);
+    width: fit-content;
+}
+
+.nome {
+    font-family: var(--font-titoli);
+    font-weight: 700;
+    font-size: 32px;            /* finale (apertura: 42px) */
+    line-height: 1.05;
+    width: fit-content;
+}
+
+/* "in arte" e "Nyx" allineati in alto: Nyx parte dall'altezza di "in arte" e scende */
+.soprannome {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.in-arte {
+    font-family: var(--font-titoli);
+    font-weight: 500;
+    font-size: 20px;            /* finale (apertura: 24px) */
+    color: var(--testo-sottotitolo);
+}
+
+.nyx {
+    font-family: var(--font-titoli);
+    font-weight: 700;
+    font-size: 36px;            /* finale (apertura: 44px) */
+    line-height: 1;
+    margin-top: 8px; /* abbassa "Nyx" rispetto a "in arte": aumenta per scendere di più */
+}
+
+/* IMMAGINE: avatar tondo. Qualsiasi foto viene ritagliata a cerchio. */
+.avatar {
+    /* finale: 158px (apertura: 250px). Sui telefoni molto stretti
+       si rimpicciolisce da solo fino a 110px per non uscire dallo schermo. */
+    width: clamp(110px, 40vw, 158px);
+    height: clamp(110px, 40vw, 158px);
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--bottone-scuro); /* si vede se manca l'immagine */
+}
+
+/* "Game Developer" + linea sotto */
+.ruolo {
+    margin-top: 20px;
+}
+
+.ruolo p {
+    font-family: var(--font-titoli);
+    font-weight: 500;
+    font-size: 0.8rem;
+    color: var(--azzurro);
+    margin-bottom: 4px;
+}
+
+.descrizione {
+    margin-top: 16px;
+    font-size: 0.95rem;
+}
+
+
+/* ---------- 4. Bottoni ---------- */
+
+.bottoni {
+    display: flex;
+    gap: 14px;
+    margin-top: 40px;
+}
+
+/* Bottone azzurro grande */
+.bottone-principale {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--azzurro);
+    color: var(--bottone-scuro);
+    font-family: var(--font-titoli);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+/* Sul telefono non c'è il mouse: quando tocchi, il bottone si "schiaccia" un po' */
+.bottone-principale:active {
+    filter: brightness(0.92);
+    transform: scale(0.97);
+}
+
+/* Bottone quadrato scuro con un'icona dentro (GitHub, home, link) */
+.bottone-icona {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--bottone-scuro);
+    border: 1px solid var(--bottone-scuro-bordo);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.bottone-icona:active {
+    border-color: var(--azzurro);
+    transform: scale(0.94);
+}
+
+/* L'icona dentro il bottone: si adatta da sola */
+.bottone-icona img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+
+/* ---------- 5. Sezione "Progetto Corrente" ---------- */
+
+.sezione {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--linea);
+}
+
+.sezione-titolo {
+    font-family: var(--font-titoli);
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--testo-sottotitolo);
+    margin-bottom: 14px;
+}
+
+
+/* ---------- Sezione "Stack Tecnologico" ---------- */
+
+.stack {
+    margin-top: 28px;
+}
+
+/* Il box che contiene tutte le tecnologie: sfumatura da sinistra a destra */
+.stack-box {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;    /* le voci vanno a capo da sole */
+    gap: 10px 14px;     /* spazio verticale e orizzontale tra le voci */
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: linear-gradient(to right, var(--box-inizio), var(--box-fine));
+    border: 1px solid var(--box-bordo);
+}
+
+/* Una singola tecnologia (es. "PHP") */
+.stack-voce {
+    padding: 2px 12px;
+    border-radius: 7px;
+    background: rgba(16, 28, 49, 0.35);
+    border: 1px solid var(--bottone-scuro-bordo);
+    font-family: var(--font-titoli);
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+
+/* ---------- 6. Box di un progetto (usato in tutte e due le pagine) ---------- */
+
+.progetto {
+    position: relative;
+    padding: 16px;
+    border-radius: 14px;
+    background: linear-gradient(to right, var(--box-inizio), var(--box-fine));
+    border: 1px solid var(--box-bordo);
+}
+
+.progetto-testata {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+/* IMMAGINE: copertina del progetto, sempre quadrata */
+.progetto-immagine {
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+    border-radius: 9px; /* quadrata con gli angoli appena arrotondati */
+    object-fit: cover;
+    background-color: var(--bottone-scuro);
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.35); /* leggera ombra in basso a destra */
+}
+
+.progetto-nome {
+    font-family: var(--font-titoli);
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1.2;
+}
+
+.progetto-tecnologia {
+    font-family: var(--font-titoli);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--azzurro);
+    margin-top: 4px;
+}
+
+.progetto-stato {
+    font-size: 0.75rem;
+    color: var(--testo-sottotitolo);
+    margin-top: 4px;
+}
+
+.progetto-descrizione {
+    font-size: 0.9rem;
+}
+
+/* Nella pagina Progetti lascio spazio a destra per il bottone link */
+.progetto.con-link .progetto-descrizione {
+    padding-right: 44px;
+}
+
+/* Piccolo bottone "apri" in basso a destra del box */
+.progetto-link {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+}
+
+.progetto-link img {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* ---------- 7. Pagina PROGETTI ---------- */
+
+/* Barra in alto: profilo a sinistra, tasto home a destra */
+.barra-progetti {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: -24px; /* la barra sta un po' più in alto del resto della pagina */
+}
+
+/* Pillola con avatar tondo + "Nyx" */
+.profilo-mini {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 20px 4px 4px;
+    border-radius: 999px; /* bordi completamente tondi */
+    background: rgba(16, 28, 49, 0.6);
+    border: 1px solid var(--bottone-scuro-bordo);
+    font-family: var(--font-titoli);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.profilo-mini img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Tasto home a destra, un po' più grande degli altri bottoni */
+.barra-progetti .bottone-icona {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+}
+
+.barra-progetti .bottone-icona img {
+    width: 30px;
+    height: 30px;
+}
+
+.titolo-pagina {
+    margin-top: 32px;
+    text-align: center;
+    font-family: var(--font-titoli);
+    font-weight: 700;
+    font-size: 2.4rem;
+    line-height: 1.1;
+    color: var(--testo-sottotitolo);
+}
+
+/* Campo di ricerca con la lente a sinistra */
+.ricerca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 50px;
+    margin-top: 28px;
+    padding: 0 16px;
+    border-radius: 9px;
+    background: rgba(16, 28, 49, 0.25);
+    border: 1px solid var(--testo-sottotitolo);
+    cursor: text;
+}
+
+.ricerca img {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.ricerca input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--testo-principale);
+    font-family: var(--font-titoli);
+    font-weight: 500;
+    font-size: 16px; /* 16px o più: così l'iPhone non fa lo zoom quando tocchi il campo */
+}
+
+.ricerca input::placeholder {
+    color: var(--testo-sottotitolo);
+}
+
+/* Quando scrivi nella ricerca il bordo diventa azzurro */
+.ricerca:focus-within {
+    border-color: var(--azzurro);
+}
+
+.nessun-risultato {
+    margin-top: 32px;
+    text-align: center;
+    color: var(--testo-sottotitolo);
+}
+
+/* "Progetto corrente" e "I miei progetti" */
+.gruppo-progetti {
+    margin-top: 36px;
+}
+
+/* Il carosello che scorre in orizzontale.
+   Esce dai margini della pagina (a destra e a sinistra) così mentre
+   scorri le card arrivano fino al bordo del telefono, e si vede
+   un pezzetto della card successiva. */
+.carosello {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;  /* ogni card si ferma allineata */
+    margin: 0 -28px;                /* stesso valore del padding di .pagina */
+    padding: 0 28px 4px;
+    scroll-padding: 0 28px;
+    scrollbar-width: none;          /* nasconde la barra di scorrimento */
+}
+
+.carosello::-webkit-scrollbar {
+    display: none;                  /* nasconde la barra anche su iPhone */
+}
+
+/* Ogni card del carosello è larga quanto la pagina */
+.carosello .progetto {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+}
+
+/* Sui telefoni stretti il padding della pagina è 20px: aggiorno anche il carosello */
+@media (max-width: 360px) {
+    .carosello {
+        margin: 0 -20px;
+        padding: 0 20px 4px;
+        scroll-padding: 0 20px;
+    }
+}
+
+
+/* =========================================================
+   ANIMAZIONI
+   ========================================================= */
+
+/* Ogni pagina entra con una leggera dissolvenza dal basso */
+.pagina {
+    animation: entra 0.5s ease both;
+}
+
+/* Quando clicchi un link, la pagina esce prima di cambiare */
+.pagina.in-uscita {
+    animation: esci 0.3s ease both;
+}
+
+@keyframes entra {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes esci {
+    from { opacity: 1; transform: none; }
+    to   { opacity: 0; transform: translateY(-16px); }
+}
+
+
+/* ---------- Intro della home ----------
+   Al primo caricamento saluto, avatar e nome appaiono al centro
+   uno sotto l'altro. Poi il file js/main.js toglie la classe "intro"
+   e li fa scivolare nella loro posizione finale.                  */
+
+.intro .pagina {
+    animation: none;
+}
+
+.intro .intestazione {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: calc(100svh - 112px); /* tutta l'altezza dello schermo, meno i margini */
+    text-align: center;
+}
+
+/* "display: contents" fa sparire il contenitore, così posso
+   rimettere in ordine i pezzi con "order" */
+.intro .intestazione-testo,
+.intro .soprannome {
+    display: contents;
+}
+
+/* Ordine dei pezzi e grandezze dell'APERTURA.
+   Alla fine dell'animazione il testo torna alle grandezze finali
+   (sezione 3, "HOME: intestazione") rimpicciolendosi mentre si sposta. */
+.intro .saluto    { order: 1; font-size: 34px; }
+.intro .avatar    { order: 2; width: 250px; height: 250px; margin: 6px 0; }
+.intro .nome      { order: 3; font-size: 42px; }
+.intro .in-arte   { order: 4; font-size: 24px; margin-top: 10px; }
+.intro .nyx       { order: 5; font-size: 44px; margin-top: 0; }
+
+/* Durante l'intro il resto della pagina è nascosto */
+.intro .resto {
+    display: none;
+}
+
+/* I pezzi dell'intro compaiono uno dopo l'altro */
+.intro .saluto,
+.intro .avatar,
+.intro .nome,
+.intro .in-arte,
+.intro .nyx {
+    animation: entra 0.6s ease both;
+}
+
+.intro .avatar  { animation-delay: 0.15s; }
+.intro .nome    { animation-delay: 0.3s; }
+.intro .in-arte { animation-delay: 0.5s; }
+.intro .nyx     { animation-delay: 0.65s; }
+
+/* Chi ha disattivato le animazioni nel sistema non le vede */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================================
+   TABLET IN VERTICALE (schermi da 600px in su, quando NON
+   si usa la versione desktop)
+   ---------------------------------------------------------
+   Usa la versione telefono. Cambia SOLO la pagina Progetti:
+   - la pagina è un po' più larga;
+   - in "I miei progetti" i progetti sono in una griglia
+     a 2 colonne (2 per riga) invece che nel carosello.
+   La home resta identica a quella del telefono.
+
+   Le tre righe della regola qui sotto sono "tutto tranne il desktop":
+   in verticale, oppure più stretto di 900px, oppure più basso di 500px.
+   ========================================================= */
+
+@media (min-width: 600px) and (orientation: portrait),
+       (min-width: 600px) and (max-width: 899px),
+       (min-width: 600px) and (max-height: 499px) {
+
+    .pagina[data-pagina="progetti"] {
+        max-width: 760px;
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    /* Griglia 2 a 2 al posto del carosello */
+    .carosello {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+    }
+
+    /* Copertina e titolo un po' più piccoli: le card sono più strette */
+    .carosello .progetto-immagine {
+        width: 72px;
+        height: 72px;
+    }
+
+    .carosello .progetto-nome {
+        font-size: 1.15rem;
+    }
+
+    .carosello .progetto-descrizione {
+        font-size: 0.85rem;
+    }
+}
+
+
+/* =========================================================
+   DESKTOP (PC e tablet in ORIZZONTALE)
+   ---------------------------------------------------------
+   Si attiva quando lo schermo è:
+   - in orizzontale (più largo che alto),
+   - largo almeno 900px,
+   - alto almeno 500px (così i telefoni girati restano in versione telefono).
+   Tablet in verticale -> versione telefono (vedi "TABLET IN VERTICALE").
+   Se cambi questi valori, cambiali anche in js/main.js (variabile "desktop").
+   ---------------------------------------------------------
+   A sinistra c'è la colonna fissa (avatar, nome, GitHub),
+   a destra il contenuto che cambia tra Home e Progetti.
+
+   Le misure sono in "rem": qui 1rem si adatta allo schermo
+   (16px su uno schermo 1920x1080, come nel progetto Figma),
+   così tutto il sito si ingrandisce o si rimpicciolisce insieme.
+   ========================================================= */
+
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 500px) {
+
+    html {
+        font-size: clamp(8px, min(100vw / 120, 100vh / 64), 20px);
+    }
+
+    /* IMMAGINE: sfondo desktop -> assets/sfondo-desktop.jpg
+       Finché il file non c'è si vede una sfumatura blu simile a quella del video. */
+    body::before {
+        background-color: #0A1222;
+        background-image:
+            url("../assets/sfondo-desktop.jpg"),
+            radial-gradient(ellipse 45% 55% at 82% 8%, rgba(38, 78, 150, 0.55), transparent 70%),
+            radial-gradient(ellipse 40% 60% at 12% 20%, rgba(28, 40, 96, 0.45), transparent 70%),
+            radial-gradient(ellipse 60% 40% at 60% 100%, rgba(20, 52, 100, 0.35), transparent 70%);
+    }
+
+    body {
+        display: grid;
+        grid-template-columns: 28rem minmax(0, 1fr);
+    }
+
+
+    /* ---------- Colonna di sinistra (sempre ferma) ---------- */
+
+    .profilo {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    /* La linea verticale che separa le due colonne */
+    .profilo::after {
+        content: "";
+        position: absolute;
+        top: 4rem;
+        bottom: 4rem;
+        right: 0;
+        width: 1px;
+        background: var(--linea);
+        transition: opacity 0.4s;
+    }
+
+    /* "I miei progetti": occupa sempre il suo spazio, così passando
+       da una pagina all'altra l'avatar e il nome non si spostano. */
+    .profilo-titolo {
+        font-family: var(--font-titoli);
+        font-weight: 700;
+        font-size: 3.4rem;
+        line-height: 1.2;
+        color: var(--testo-sottotitolo);
+        white-space: nowrap;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    body:has(.pagina[data-pagina="progetti"]) .profilo-titolo {
+        opacity: 1;
+    }
+
+    /* Avatar, nome e GitHub stanno al centro dello spazio che resta */
+    .profilo-corpo {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 4rem; /* stesso spazio del titolo, così è centrato nello schermo */
+    }
+
+    .profilo .avatar {
+        width: 18.75rem;
+        height: 18.75rem;
+        margin-bottom: 1.6rem;
+    }
+
+    .profilo .saluto {
+        font-size: 2.5rem;
+        line-height: 1.2;
+    }
+
+    .profilo .nome {
+        font-family: var(--font-titoli);
+        font-weight: 700;
+        font-size: 3.3rem;
+        line-height: 1.1;
+        margin-top: 0.3rem;
+    }
+
+    .profilo .in-arte {
+        font-family: var(--font-titoli);
+        font-weight: 500;
+        font-size: 2.4rem;
+        line-height: 1.2;
+        color: var(--testo-sottotitolo);
+        margin-top: 0.4rem;
+    }
+
+    .profilo .nyx {
+        font-size: 3.7rem;
+        margin-top: 0.4rem;
+    }
+
+    .profilo-github {
+        width: 18.75rem;
+        height: 4.4rem;
+        margin-top: 3rem;
+        border-radius: 0.9rem;
+        background: rgba(16, 28, 49, 0.55);
+    }
+
+    .profilo-github img {
+        width: 2.3rem;
+        height: 2.3rem;
+    }
+
+
+    /* ---------- Parte di destra (quella che cambia) ---------- */
+
+    .pagina {
+        max-width: 82rem;
+        margin: 0;
+        padding: 8.6rem 6rem 4rem 5.5rem;
+    }
+
+    /* Su desktop non servono: c'è già la colonna di sinistra */
+    .intestazione,
+    .intro .intestazione,
+    .ruolo .linea,
+    .bottoni .bottone-icona,
+    .profilo-mini,
+    .titolo-pagina {
+        display: none;
+    }
+
+    /* Bottoni e box reagiscono al mouse */
+    .bottone-principale:hover { filter: brightness(1.08); }
+    .bottone-icona:hover { border-color: var(--azzurro); }
+
+    .progetto {
+        transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .progetto.con-link:hover {
+        border-color: rgba(117, 170, 255, 0.6);
+        transform: translateY(-2px);
+    }
+
+
+    /* ---------- HOME, parte di destra ---------- */
+
+    /* Testo in alto a tutta larghezza; sotto, "Progetto Corrente"
+       e "Stack Tecnologico" uno accanto all'altro. */
+    .resto {
+        display: grid;
+        grid-template-columns: minmax(0, 45.6rem) minmax(0, 26.5rem);
+        column-gap: 3.5rem;
+        align-items: start;
+    }
+
+    .ruolo,
+    .descrizione,
+    .bottoni {
+        grid-column: 1 / -1;
+    }
+
+    .ruolo {
+        margin-top: 0;
+    }
+
+    .ruolo p {
+        font-weight: 700;
+        font-size: 2.75rem;
+        line-height: 1.2;
+        color: var(--testo-principale);
+        margin: 0;
+    }
+
+    .descrizione {
+        max-width: 57.5rem;
+        margin-top: 1.2rem;
+        font-size: 1.25rem;
+        line-height: 1.65;
+        color: rgba(241, 245, 252, 0.82);
+    }
+
+    .bottoni {
+        max-width: 57.5rem;
+        margin-top: 2.2rem;
+    }
+
+    .bottone-principale {
+        height: 4.4rem;
+        border-radius: 0.8rem;
+        font-size: 1.5rem;
+    }
+
+    .sezione {
+        margin-top: 3.4rem;
+        padding-top: 0;
+        border-top: none;
+    }
+
+    .stack {
+        margin-top: 3.4rem;
+    }
+
+    .sezione-titolo {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .stack-box {
+        gap: 0.9rem 0.8rem;
+        padding: 1.25rem;
+        border-radius: 0.9rem;
+    }
+
+    .stack-voce {
+        padding: 0.35rem 0.85rem;
+        border-radius: 0.45rem;
+        font-size: 0.95rem;
+    }
+
+    /* Box dei progetti (misure comuni) */
+    .progetto {
+        padding: 1.25rem;
+        border-radius: 0.9rem;
+    }
+
+    .progetto-nome {
+        font-size: 1.9rem;
+    }
+
+    .progetto-tecnologia {
+        font-size: 1rem;
+        margin-top: 0.3rem;
+    }
+
+    .progetto-stato {
+        font-size: 0.8rem;
+        margin-top: 0.2rem;
+    }
+
+    .progetto-descrizione {
+        font-size: 1.05rem;
+        line-height: 1.6;
+    }
+
+    /* Nella home la copertina è a sinistra e tutto il testo a destra */
+    .pagina[data-pagina="home"] .progetto {
+        display: grid;
+        grid-template-columns: 12.5rem 1fr;
+        grid-template-rows: auto 1fr;
+        column-gap: 1.5rem;
+    }
+
+    .pagina[data-pagina="home"] .progetto-testata {
+        display: contents;
+    }
+
+    .pagina[data-pagina="home"] .progetto-immagine {
+        grid-row: 1 / 3;
+        width: 12.5rem;
+        height: 12.5rem;
+        border-radius: 0.6rem;
+    }
+
+    .pagina[data-pagina="home"] .progetto-descrizione {
+        margin-top: 1rem;
+    }
+
+
+    /* ---------- PROGETTI, parte di destra ---------- */
+
+    /* Prima riga: ricerca al centro e tasto home a destra */
+    .pagina[data-pagina="progetti"] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 1.5rem;
+        align-content: start;
+        padding-top: 4rem;
+    }
+
+    .ricerca {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: center;
+        width: min(100%, 56rem);
+        height: 4.4rem;
+        margin: 0;
+        padding: 0 1.4rem;
+        border-radius: 0.8rem;
+        gap: 1rem;
+    }
+
+    .ricerca img {
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+
+    .ricerca input {
+        font-size: 1.1rem;
+    }
+
+    .barra-progetti {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0;
+    }
+
+    .barra-progetti .bottone-icona {
+        width: 4.4rem;
+        height: 4.4rem;
+        border-radius: 0.9rem;
+    }
+
+    .barra-progetti .bottone-icona img {
+        width: 2.6rem;
+        height: 2.6rem;
+    }
+
+    .nessun-risultato,
+    .gruppo-progetti {
+        grid-column: 1 / -1;
+    }
+
+    .gruppo-progetti {
+        margin-top: 1.6rem;
+    }
+
+    .gruppo-progetti .sezione-titolo {
+        font-size: 1.25rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .progetto-testata {
+        gap: 1.1rem;
+        margin-bottom: 0.9rem;
+    }
+
+    .progetto-immagine {
+        width: 5.6rem;
+        height: 5.6rem;
+        border-radius: 0.5rem;
+    }
+
+    .progetto.con-link .progetto-descrizione {
+        padding-right: 3.6rem;
+    }
+
+    .progetto-link {
+        right: 1rem;
+        bottom: 1rem;
+        width: 2.6rem;
+        height: 2.6rem;
+        border-radius: 0.6rem;
+    }
+
+    .progetto-link img {
+        width: 1.3rem;
+        height: 1.3rem;
+    }
+
+    /* Il progetto corrente è un po' più grande */
+    .gruppo-progetti:first-of-type .progetto-immagine {
+        width: 7rem;
+        height: 7rem;
+    }
+
+    .gruppo-progetti:first-of-type .progetto-nome {
+        font-size: 2.1rem;
+    }
+
+    /* Tutti i progetti: griglia a due colonne invece del carosello */
+    .carosello {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .carosello .progetto-nome {
+        font-size: 1.6rem;
+    }
+
+    /* ---------- Intro della home su desktop ----------
+       Come nel video: nome a sinistra e avatar grande a destra.
+       Poi js/main.js li fa scivolare nella colonna di sinistra. */
+
+    .intro .profilo {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        height: auto;
+        padding: 0;
+    }
+
+    .intro .profilo::after,
+    .intro .profilo-titolo,
+    .intro .profilo-github {
+        opacity: 0;
+    }
+
+    .intro .profilo .saluto,
+    .intro .profilo .nome,
+    .intro .profilo .in-arte,
+    .intro .profilo .nyx,
+    .intro .profilo .avatar {
+        position: absolute;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    /* "translate" sposta il testo per centrarlo sul punto indicato da "left" */
+    .intro .profilo .saluto {
+        left: 34.3%;
+        top: calc(50% - 18.6rem);
+        translate: -50% 0;
+        font-size: 2.75rem;
+    }
+
+    .intro .profilo .nome {
+        left: 34.2%;
+        top: calc(50% - 14.2rem);
+        translate: -50% 0;
+        font-size: 4.4rem;
+    }
+
+    .intro .profilo .in-arte {
+        left: 46.9%;
+        top: calc(50% - 5.4rem);
+        font-size: 2.5rem;
+    }
+
+    .intro .profilo .nyx {
+        left: 46.9%;
+        top: calc(50% + 0.6rem);
+        font-size: 4.6rem;
+    }
+
+    .intro .profilo .avatar {
+        left: calc(82.3% - 15.5rem);
+        top: calc(50% - 19.5rem);
+        width: 31rem;
+        height: 31rem;
+    }
+}
+
+/* Desktop stretti (portatili piccoli, tablet in orizzontale): "Stack Tecnologico"
+   va sotto al progetto corrente invece che accanto, così niente è schiacciato. */
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1279px) and (min-height: 500px) {
+    .resto {
+        grid-template-columns: minmax(0, 57.5rem);
+    }
+
+    .stack {
+        margin-top: 2.4rem;
+    }
+}
